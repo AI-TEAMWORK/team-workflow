@@ -1,0 +1,40 @@
+name: PR Notify
+
+on:
+  pull_request:
+    types: [review_requested, ready_for_review, closed]
+    branches: [main]
+  pull_request_review:
+    types: [submitted]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify assignee on PR events
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const event = context.payload.action;
+            const action = context.eventName;
+            
+            let status = '';
+            if (action === 'review_requested') {
+              status = '🔔 Review requested';
+            } else if (action === 'reviewed') {
+              const state = context.payload.review.state;
+              status = state === 'approved' ? '✅ Approved' : `📝 Review: ${state}`;
+            } else if (action === 'closed') {
+              status = pr.merged ? '🔀 Merged' : '❌ Closed (not merged)';
+            }
+            
+            const msg = `${status} — PR #${pr.number}: ${pr.title}\n${pr.html_url}`;
+            
+            await github.rest.issues.createComment({
+              ...context.repo,
+              issue_number: pr.number,
+              body: msg
+            });
+            
+            console.log(msg);
