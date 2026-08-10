@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate YAML files
+        run: |
+          python3 -c "
+          import yaml, glob, sys
+          errors = []
+          for f in glob.glob('**/*.y*ml', recursive=True):
+              try:
+                  with open(f) as fh:
+                      yaml.safe_load(fh)
+                  print(f'✓ {f}')
+              except Exception as e:
+                  errors.append(f'{f}: {e}')
+                  print(f'✗ {f}: {e}')
+          if errors:
+              sys.exit(1)
+          "
+
+      - name: Check shell scripts
+        run: |
+          find . -name '*.sh' -exec bash -n {} \; -print || exit 1
+
+      - name: Check Python syntax
+        run: |
+          find . -name '*.py' -exec python3 -m py_compile {} \; || exit 1
