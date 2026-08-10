@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-TEAMWORK / Team Workflow Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-title">
+      <h1>⚡ AI-TEAMWORK Task Board</h1>
+      <span class="subtitle">Real-time GitHub Kanban Dashboard</span>
+    </div>
+    <div class="header-actions">
+      <span id="last-updated">Updating...</span>
+      <button id="refresh-btn">🔄 Refresh</button>
+    </div>
+  </header>
+
+  <main class="kanban-container">
+    <div class="kanban-column" id="col-backlog">
+      <div class="column-header">
+        <h2>📋 Backlog</h2>
+        <span class="badge" id="count-backlog">0</span>
+      </div>
+      <div class="column-body" id="list-backlog"></div>
+    </div>
+
+    <div class="kanban-column" id="col-in-progress">
+      <div class="column-header">
+        <h2>🔨 In Progress</h2>
+        <span class="badge" id="count-in-progress">0</span>
+      </div>
+      <div class="column-body" id="list-in-progress"></div>
+    </div>
+
+    <div class="kanban-column" id="col-review">
+      <div class="column-header">
+        <h2>👀 Review / PR</h2>
+        <span class="badge" id="count-review">0</span>
+      </div>
+      <div class="column-body" id="list-review"></div>
+    </div>
+
+    <div class="kanban-column" id="col-done">
+      <div class="column-header">
+        <h2>✅ Done</h2>
+        <span class="badge" id="count-done">0</span>
+      </div>
+      <div class="column-body" id="list-done"></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
