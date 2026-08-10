@@ -1,0 +1,47 @@
+name: Task Ticket
+description: Create a task ticket for team workflow execution
+title: "[TASK]: "
+labels: ["ops"]
+body:
+  - type: textarea
+    id: spec_frontmatter
+    attributes:
+      label: YAML Frontmatter Spec
+      description: Enter task metadata in YAML format
+      value: |
+        ---
+        assignee: "@Sonic T.2"
+        type: "ops"
+        priority: "high"
+        artifacts_dir: "artifacts/task-name/"
+        ---
+    validations:
+      required: true
+
+  - type: textarea
+    id: task_description
+    attributes:
+      label: Task Description
+      description: Detailed explanation of what needs to be done.
+    validations:
+      required: true
+
+  - type: textarea
+    id: inputs_refs
+    attributes:
+      label: Inputs / References
+      description: Repos, documentation, git commits, or config keys needed.
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Verifiable checklist required before closing the issue.
+      value: |
+        - [ ] Feature implemented / Task executed
+        - [ ] CI workflow checks pass
+        - [ ] PR opened and linked to this issue
+    validations:
+      required: true
